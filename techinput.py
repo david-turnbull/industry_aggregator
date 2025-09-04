@@ -95,7 +95,10 @@ def build_limit_tech_input_split_annual(
                 table_no = SECTOR_TABLE_MAP.get(sec)
                 if table_no is None:
                     continue
-                df = loaded_df[province][table_no]
+                if province == 'BC':
+                    df = loaded_df['BCT'][table_no]
+                else:
+                    df = loaded_df[province][table_no]
 
                 # Extract raw values by commodity for column '2022' (fallback to last column)
                 raw_vals = []

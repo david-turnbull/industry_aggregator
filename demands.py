@@ -81,7 +81,10 @@ def add_demand_and_capacity(
     def _extract_values(year_col: str) -> Dict[str, Dict[str, float]]:
         result: Dict[str, Dict[str, float]] = {p: {} for p in province_list}
         for prov in province_list:
-            df = loaded_df[prov][2]
+            if prov != 'BC':
+                df = loaded_df[prov][2]
+            else: 
+                df = loaded_df['BCT'][2]
             # Map demand_com_list order to rows starting at index 2 (as in original)
             for i, dem in enumerate(demand_com_list, start=2):
                 try:
